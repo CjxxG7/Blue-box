@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Blue Box</title>
+    <!-- Poki SDK v2 -->
+    <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <!-- Game Render Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Sound Toggle Button -->
+        <button id="mute-btn" class="mute-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+
+        <!-- Touch / Click Zone Guidance Overlay -->
+        <div id="zone-indicators">
+            <div class="zone-lane">
+                <span>LEFT</span>
+            </div>
+            <div class="zone-lane">
+                <span>CENTER</span>
+            </div>
+            <div class="zone-lane">
+                <span>RIGHT</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Tutorial Prompt (First Jump Guide) -->
+        <div id="tutorial-overlay" class="hidden">
+            <div class="tutorial-card">
+                <p>TAP, CLICK, OR PRESS KEYS TO JUMP</p>
+                <div class="lane-hints">
+                    <span>👈 Left (A/←)</span>
+                    <span>👆 Center (W/↑)</span>
+                    <span>👉 Right (D/→)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Overlay (When browser tab is hidden) -->
+        <div id="pause-overlay" class="ui-screen hidden">
+            <div class="modal-card">
+                <h2 class="modal-title">PAUSED</h2>
+                <p class="subtitle-text" style="margin: 0 auto; text-align: center;">
+                    Game paused while tab was inactive.
+                </p>
+                <button id="resume-btn" class="btn btn-primary">
+                    RESUME
+                </button>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="ui-screen">
+            <div class="header-box">
+                <div class="logo-box animate-bounce">
+                    <div class="logo-inner"></div>
+                </div>
+                <h1 class="title-text">BLUE BOX</h1>
+                <p class="subtitle-text">Tap, click, or use Left/Up/Right keys to ascend and consume all white targets!</p>
+            </div>
+
+            <div class="button-group">
+                <div class="score-card">
+                    <span class="score-label">BEST SCORE</span>
+                    <span id="start-best-score" class="score-value">0</span>
+                </div>
+                
+                <button id="start-btn" class="btn btn-primary">
+                    PLAY GAME
+                </button>
+                
+                <button id="how-to-btn" class="btn btn-secondary">
+                    HOW TO PLAY
+                </button>
+            </div>
+
+            <div class="footer-note">
+                Touch, Mouse &amp; Keyboard Supported
+            </div>
+        </div>
+
+        <!-- How To Play Modal Screen -->
+        <div id="tutorial-modal" class="ui-screen hidden">
+            <div class="modal-card">
+                <h2 class="modal-title">HOW TO PLAY</h2>
+                
+                <div class="guide-item">
+                    <div class="guide-icon blue"></div>
+                    <div class="guide-text">
+                        <strong>Control Blue Box:</strong> Tap/click Left, Center, or Right 1/3 of the screen, or press <strong>A/W/D</strong> or <strong>Arrow Keys</strong>.
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-icon white"></div>
+                    <div class="guide-text">
+                        <strong>Eat Targets:</strong> Collect every white box before it slips below you.
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <div class="guide-icon red"></div>
+                    <div class="guide-text">
+                        <strong>Avoid Hazards:</strong> Red boxes appear once you reach 15 points. Touch them and you lose!
+                    </div>
+                </div>
+
+                <button id="close-tutorial-btn" class="btn btn-primary">
+                    GOT IT!
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="ui-screen hidden">
+            <div class="header-box">
+                <div class="alert-badge">⚠️</div>
+                <h2 class="title-text text-red">GAME OVER</h2>
+                <p id="fail-reason" class="fail-text">You missed a target!</p>
+            </div>
+
+            <div class="button-group">
+                <div class="score-card-group">
+                    <div class="score-row">
+                        <span class="score-label">SCORE</span>
+                        <span id="final-score" class="score-val-white">0</span>
+                    </div>
+                    <div class="score-row border-top">
+                        <span class="score-label">BEST SCORE</span>
+                        <span id="final-best-score" class="score-val-gold">0</span>
+                    </div>
+                </div>
+
+                <button id="restart-btn" class="btn btn-emerald">
+                    TRY AGAIN
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- External Game Logic File -->
+    <script src="game.js"></script>
+</body>
+</html>
